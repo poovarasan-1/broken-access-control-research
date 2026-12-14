@@ -20,7 +20,12 @@ The clinical records viewer accepts `record_id` as a sequential integer with no 
 
 2. Used Caido's Automate feature to sweep `record_id` from `10001` to `10100`, keeping `id=1001` fixed. **All 100 requests returned 200 OK.**
 
+   ![Automate sweep of record_id 10001-10100, all 200 OK](../screenshots/h03/01-automate-sweep-100-ids.png)
+
 3. Used Caido's HTTPQL filter (`resp.body.cont:"flag"`) to search the 100 captured responses instead of reading each one manually. This isolated `record_id=10042`:
+
+   ![HTTPQL filter isolating the response containing a flag](../screenshots/h03/02-httpql-filter-flag-match.png)
+
    ```http
    GET /portal/records/view?id=1001&record_id=10042 HTTP/1.1
    ```
@@ -31,6 +36,8 @@ The clinical records viewer accepts `record_id` as a sequential integer with no 
    Clinical Notes
    Provider Notes: Confidential incident summary. Internal token: FLAG. Do not share.
    ```
+
+   ![record_id=10042 - confidential clinical record with provider notes](../screenshots/h03/03-record-10042-confidential.png)
 
 ## Impact
 
@@ -44,9 +51,3 @@ Same pattern as every other finding in this assessment: `record_id` is accepted 
 
 - Enforce that `record_id` belongs to a patient under the authenticated provider's care (or clinic), checked server-side against the session — never trusted from the query string alone.
 - Treat fields the application itself labels "confidential" as a signal that extra access-control rigor is expected on that data path specifically, and audit it accordingly.
-
-## Evidence
-
-![Automate sweep of record_id 10001-10100, all 200 OK](../screenshots/h03/01-automate-sweep-100-ids.png)
-![HTTPQL filter isolating the response containing a flag](../screenshots/h03/02-httpql-filter-flag-match.png)
-![record_id=10042 - confidential clinical record with provider notes](../screenshots/h03/03-record-10042-confidential.png)
