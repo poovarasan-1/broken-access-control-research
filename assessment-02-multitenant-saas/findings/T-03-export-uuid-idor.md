@@ -28,10 +28,14 @@ T-02 (activity feed, unscoped,leaked project identifiers)
    GET /api/projects/proj-glob-intern-tool-003/export HTTP/1.1
    Authorization: Bearer <redacted — my own org's token>
    ```
+   ![Export request using a UUID obtained from the activity feed, authenticated as a different org](../screenshots/t03/01-export-cross-org-uuid.png)
+   
 3. Response (200 OK) returned the **full project object**, nesting:
    - The organization object itself (`uuid`, `name: "Globex Inc"`)
    - Full project metadata
    - A `tasks` array with presumably every task under that project
+
+![Full response showing organization name/UUID and nested tasks](../screenshots/t03/02-full-export-response.gif)
 
 4. Confirmed this wasn't project-specific by testing the other two org-2 project UUIDs obtained from the same activity dump (`proj-glob-data-plat-001`, `proj-glob-intern-tool-002`) — both also exported successfully.
 
@@ -49,7 +53,7 @@ The export endpoint checks "does a project with this UUID exist," exactly like T
 - Treat "the ID is a UUID" as *never* sufficient justification to skip an authorization check in code review — this finding is good evidence for that policy.
 - Fix T-02 first (or in the same pass), since this endpoint's real-world exploitability depends entirely on UUIDs being discoverable elsewhere in the app.
 
-## Evidence
 
-![Export request using a UUID obtained from the activity feed, authenticated as a different org](../screenshots/t03/01-export-cross-org-uuid.png)
-![Full response showing organization name/UUID and nested tasks](../screenshots/t03/02-full-export-response.mp4)
+
+
+
