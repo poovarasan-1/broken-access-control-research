@@ -33,7 +33,7 @@ A combined, client-style write-up of all six findings — executive summary, sev
 
 ## Evidence
 
-Screenshots for each finding are in [`Screenshots/`](./screenshots), organized by finding ID. All tokens, cookies, and lab flags are redacted.
+Screenshots for each finding are in [`Screenshots/`](./Screenshots), organized by finding ID. All tokens, cookies, and lab flags are redacted.
 
 ## Tools
 
