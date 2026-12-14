@@ -21,7 +21,7 @@ A hospital-style patient portal API (branded "MedConnect" in responses) with pat
 | [F-01](./findings/F-01-profile-idor.md) | IDOR on patient/staff profile endpoint (cross-role, cross-org) | Medium (6.5) | CWE-639 |
 | [F-02](./findings/F-02-appointment-idor.md) | IDOR on appointment read endpoint | Medium (6.5) | CWE-639 |
 | [F-03](./findings/F-03-appointment-write-own.md) | Broken function-level access control — patient can set clinical appointment status | Medium (6.5) | CWE-285 |
-| [F-04](./findings/F-04-chained-cross-patient-write.md) | Chained IDOR + BFLAC — modify another patient's appointment record | High (practical) | CWE-639, CWE-285 |
+| [F-04](./findings/F-04-chained-cross-patient-write.md) | Chained IDOR + BFLAC — modify another patient's appointment record | Medium (6.5) | CWE-639, CWE-285 |
 | [F-05](./findings/F-05-impersonation-authbypass.md) | Auth bypass via deprecated API version — full account impersonation (superadmin) | **Critical (9.9)** | CWE-287, CWE-862 |
 | [F-06](./findings/F-06-mass-assignment-role.md) | Mass assignment on `role` field — self-service privilege escalation | High (8.1) | CWE-915 |
 
