@@ -18,6 +18,7 @@ The profile-update endpoint binds the entire client-supplied JSON body directly 
    "phone":null,"role":"patient","org_id":"a3f8c2d1-...","status":"active","bio":null,
    "allergies":null,"reset_token":null,"created_at":"2026-04-07 00:18:51","updated_at":"2026-04-07 00:18:51"}
    ```
+![Own profile before - role: patient](../Screenshots/F-06-mass-assignment-role/01-before-patient.png)
 
 2. Sent the same object back via PUT with only `role` changed:
    ```http
@@ -28,10 +29,20 @@ The profile-update endpoint binds the entire client-supplied JSON body directly 
    {"id":10001,"first_name":"John","last_name":"Doe","email":"patient1@sunrise.med",
    "phone":null,"role":"doctor","org_id":"a3f8c2d1-...","status":"active","bio":null,
    "allergies":null,"created_at":"2026-04-07 00:18:51","updated_at":"2026-04-07 00:18:51"}
-   ```
+  
+
+ ![PUT request with role changed to doctor](../Screenshots/F-06-mass-assignment-role/02-put-role-doctor.png)
+ 
+
+
    Response: `200 OK`, with `role` reflected back as `"doctor"`.
 
+   ![Response confirming role: doctor](../Screenshots/F-06-mass-assignment-role/03-response-doctor.png)
+```
+```
 3. **Persistence confirmed:** signed out and logged back in with the same patient credentials — landed on the Staff Portal / Doctor Dashboard, with new sidebar options not available to a patient role (Patient Management, Appointments, Lab Management, Organization Settings, **Impersonate User**, Transfer Patient). This proves the change wrote to the database, not just an echoed API response.
+
+![Doctor dashboard reached after re-login, Impersonate User visible](../Screenshots/F-06-mass-assignment-role/04-doctor-dashboard.png)
 
 ## Impact
 
@@ -48,12 +59,10 @@ The profile-update endpoint deserializes the entire request body directly onto t
 - Add tests asserting that a profile-update request containing a `role` field is either rejected or silently ignored for non-admin callers.
 
 
-## Evidence
 
-![Own profile before - role: patient](../Screenshots/F-06-mass-assignment-role/01-before-patient.png)
 
-![PUT request with role changed to doctor](../Screenshots/F-06-mass-assignment-role/02-put-role-doctor.png)
 
-![Response confirming role: doctor](../Screenshots/F-06-mass-assignment-role/03-response-doctor.png)
 
-![Doctor dashboard reached after re-login, Impersonate User visible](../Screenshots/F-06-mass-assignment-role/04-doctor-dashboard.png)
+
+
+
