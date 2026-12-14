@@ -4,7 +4,7 @@
 - **OWASP:** A01:2021 Broken Access Control
 - **Endpoint:** `PUT /api/medical/appointments/{id}`
 - **Severity:** High (practical — see CVSS note below)
-- **CVSS 3.1:** `AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N` — 5.9 (base score; see Impact for why practical severity is higher)
+- **CVSS 3.1:** `AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N` — 6.5 (base score; see Impact for why practical severity is higher)
 
 ## Summary
 
