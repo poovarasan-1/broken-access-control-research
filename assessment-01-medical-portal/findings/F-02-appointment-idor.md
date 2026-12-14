@@ -23,6 +23,7 @@ Same root cause as F-01, different resource. The appointment-lookup endpoint ret
    "status":"cancelled","reason":"Follow-up visit","doctor_notes":null,
    "confirmation_code":"CONF-2025-0013","org_id":"a3f8c2d1-...","created_at":"2026-04-07 00:18:55"}
    ```
+   ![Own appointment — baseline](../Screenshots/F-02-appointment-idor/01-baseline-own.png)
 
 2. Changed the path ID without changing anything else about the request. Multiple other IDs returned `200 OK` with valid appointment records. One example, `id=98`, belonged to a **different patient**:
    ```json
@@ -30,6 +31,7 @@ Same root cause as F-01, different resource. The appointment-lookup endpoint ret
    "status":"completed","reason":"Skin examination","doctor_notes":null,
    "confirmation_code":"CONF-2025-0064","org_id":"c5d6e7f8-9a0b-1c2d-3e4f-5a6b7c8d9e0f", ...}
    ```
+   ![IDOR — another patient's appointment, different org](../Screenshots/F-02-appointment-idor/02-idor-cross-org.png)
    Note the `org_id` here also differs from my own (`a3f8c2d1-...`) — this appointment belongs to a patient in a **different organization**.
 
 ## Impact
@@ -47,7 +49,4 @@ Any authenticated patient account can read other patients' appointment records �
 - Return `404` (not `403`, to avoid confirming the ID exists) when the check fails.
 - Apply the identical check consistently across all HTTP methods on this endpoint — see F-03 and F-04, which show this same endpoint also fails on write.
 
-## Evidence
 
-![Own appointment — baseline](../Screenshots/F-02-appointment-idor/01-baseline-own.png)
-![IDOR — another patient's appointment, different org](../Screenshots/F-02-appointment-idor/02-idor-cross-org.png)
