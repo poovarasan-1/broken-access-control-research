@@ -2,7 +2,7 @@
 
 - **CWE:** CWE-639 (Insecure Direct Object Reference) / Broken Object-Level Authorization (BOLA)
 - **OWASP:** A01:2021 Broken Access Control
-- **Endpoint:** `GET /api/tasks/20`
+- **Endpoint:** `GET /api/tasks/{id}
 - **Severity:** Medium
 - **CVSS 3.1:** `AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` — 6.5
 
@@ -23,6 +23,8 @@ The task-lookup endpoint (`GET /api/tasks/11`) retrieves task records based on a
    ```
 
 4. Confirm that the API successfully returns the task belonging to Organization 1.
+
+![Own organization task showing org_id 1](../screenshots/t01/01-own-org-task.png)
 
 5. Modify the numeric task ID to `20`, keeping the same authenticated session and authorization token.
 
@@ -48,6 +50,8 @@ The task-lookup endpoint (`GET /api/tasks/11`) retrieves task records based on a
      "org_id": 2
    }
    ```
+![Task ID 20 returning org_id 2 while authenticated as org_id 1](../screenshots/t01/02-cross-org-task-20.png)
+
 
 8. Confirm that the authenticated user still belongs to Organization 1, while the returned task belongs to Organization 2.
 
@@ -69,10 +73,4 @@ The endpoint performs an authorization check of "does a task with this ID exist,
 - Enforce this at a shared data-access/repository layer rather than per-endpoint, so no individual route can forget it.
 - Return `404` (not `403`) for cross-tenant lookups to avoid confirming the object's existence to unauthorized callers.
 
-## Evidence
 
-### 1. Baseline – Own Organization Task
-![Own organization task showing org_id 1](../screenshots/t01/01-own-org-task.png)
-
-### 2. Cross-Tenant BOLA – Task ID Manipulation
-![Task ID 20 returning org_id 2 while authenticated as org_id 1](../screenshots/t01/02-cross-org-task-20.png)
