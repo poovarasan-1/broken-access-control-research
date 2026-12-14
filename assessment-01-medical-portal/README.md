@@ -25,7 +25,11 @@ A hospital-style patient portal API (branded "MedConnect" in responses) with pat
 | [F-05](./findings/F-05-impersonation-authbypass.md) | Auth bypass via deprecated API version — full account impersonation (superadmin) | **Critical (9.9)** | CWE-287, CWE-862 |
 | [F-06](./findings/F-06-mass-assignment-role.md) | Mass assignment on `role` field — self-service privilege escalation | High (8.1) | CWE-915 |
 
-F-05 is the headline finding of this assessment: a low-privilege patient account escalating, through a version-downgrade on an internal API route, to a usable superadmin session.
+F-05 is the headline finding of this assessment: a low-privilege patient account escalating, through a version-downgrade on an internal API route, to a usable superadmin session. F-06 is independent of F-05 — either alone is sufficient for full compromise.
+
+## Report
+
+A combined, client-style write-up of all six findings — executive summary, severity-ordered detailed findings, and remediation priorities — is available at [`../reports/assessment-01-medical-portal-report.pdf`](../reports/assessment-01-medical-portal-report.pdf).
 
 ## Evidence
 
