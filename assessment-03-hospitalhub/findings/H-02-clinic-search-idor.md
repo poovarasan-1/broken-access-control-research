@@ -19,15 +19,21 @@ GET /portal/search?q=&clinic_id=1 HTTP/1.1
 ```
 → **Riverside General Hospital**: Devon Bryce, DOB 2001-05-30, "Allergy panel scheduled."
 
+![clinic_id=1 - Riverside General Hospital patient data](../screenshots/h02/01-clinic1-riverside.png)
+
 ```http
 GET /portal/search?q=&clinic_id=2 HTTP/1.1
 ```
 → **Bayview Medical Center**: Tomas Reyes, DOB 1991-12-04, "Sports injury, ortho."
 
+![clinic_id=2 - Bayview Medical Center patient data](../screenshots/h02/02-clinic2-bayview.png)
+
 ```http
 GET /portal/search?q=&clinic_id=3 HTTP/1.1
 ```
-→ **Saint Mercy Hospital**: Vivian Cole, DOB 1977-04-11, note field containing `FLAG labeled explicitly as "Cross-clinic note."
+→ **Saint Mercy Hospital**: Vivian Cole, DOB 1977-04-11, note field containing `FLAG` labeled explicitly as "Cross-clinic note."
+
+![clinic_id=3 - Saint Mercy Hospital, flag in cross-clinic note](../screenshots/h02/03-clinic3-saintmercy-flag.png)
 
 ## Impact
 
@@ -41,9 +47,3 @@ Any authenticated user, regardless of which hospital they belong to, can enumera
 
 - Derive `clinic_id` server-side from the authenticated session; never accept it as a client-controlled parameter for scoping a search.
 - Apply tenant scoping consistently across every endpoint that touches patient data — direct lookups and search/aggregation endpoints alike.
-
-## Evidence
-
-![clinic_id=1 - Riverside General Hospital patient data](../screenshots/h02/01-clinic1-riverside.png)
-![clinic_id=2 - Bayview Medical Center patient data](../screenshots/h02/02-clinic2-bayview.png)
-![clinic_id=3 - Saint Mercy Hospital, flag in cross-clinic note](../screenshots/h02/03-clinic3-saintmercy-flag.png)
