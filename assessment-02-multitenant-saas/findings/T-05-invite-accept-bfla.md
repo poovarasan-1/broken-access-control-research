@@ -20,6 +20,8 @@ My role has no "Invites" feature in the application's UI, so I had no direct way
 
 Using this documentation, I tested these routes directly against the API rather than relying on the UI, which exposes none of them to my role.
 
+![API documentation listing the invite routes](../screenshots/t05/00-api-docs-invite-routes.png)
+
 ## Stage 1 — Confirming the Base Vulnerability Within My Own Organization
 
 Listed pending invites directly via the API:
@@ -56,6 +58,8 @@ Response (200 OK) returned pending invites addressed to **other people**, within
 
 Note that my account has no permission in the application's UI to view or manage invites at all — this data was returned by the API regardless.
 
+![Stage 1 — invite listing showing invitations addressed to other users in my own org](../screenshots/t05/01-invite-listing-email-mismatch.png)
+
 Accepted the first invite, despite it being addressed to a different email address than my own:
 
 ```http
@@ -74,6 +78,8 @@ Response (200 OK):
   "flag": "FLAG{redacted}"
 }
 ```
+
+![Stage 1 — accepting INV-0001, addressed to a different user](../screenshots/t05/02-invite-accept-success.png)
 
 Confirmed the change persisted, not just echoed back, by re-fetching the same invite:
 
@@ -99,6 +105,8 @@ Response (200 OK):
   "expires_at": "2026-05-01 10:00:00"
 }
 ```
+
+![Stage 1 — persistence confirmed, status now "accepted"](../screenshots/t05/03-invite-status-persisted.png)
 
 This stage established the core flaw — no verification that the accepting identity matches the invitation's intended recipient — entirely within data I already had legitimate visibility into, before testing how far the issue could be pushed.
 
@@ -126,6 +134,8 @@ Having confirmed the accept endpoint does not check recipient identity, I looked
 
 This confirmed a pending invitation token existed under `org_id: 2` (Globex) — a separate organization from my own (Acme, `org_id: 1`), addressed to `consultant@external.com`, an email address unrelated to my account.
 
+![Activity feed leaking a cross-organization invitation (org_id: 2)](../screenshots/t05/04-activity-feed-cross-org-invite.png)
+
 Fetched its full details, still authenticated as my own org-1 account:
 
 ```http
@@ -151,6 +161,8 @@ Response (200 OK):
 }
 ```
 
+![Stage 2 — fetching INV-0004 details, confirmed org_id: 2](../screenshots/t05/05-invite-0004-details.png)
+
 Accepted it, as my own org-1 account, despite having no relationship to Globex, its project, or the invitation's intended recipient:
 
 ```http
@@ -169,6 +181,8 @@ Response (200 OK):
   "flag": "FLAG{redacted}"
 }
 ```
+
+![Stage 2 — accepting INV-0004, cross-organization](../screenshots/t05/06-invite-0004-accept.png)
 
 Confirmed persistence with a follow-up fetch:
 
@@ -195,6 +209,8 @@ Response (200 OK):
 }
 ```
 
+![Stage 2 — persistence confirmed, status now "accepted"](../screenshots/t05/07-invite-0004-persisted.png)
+
 ## Why This Progression Matters
 
 Stage 1 demonstrates the vulnerability exists independent of any other bug in the application. Stage 2 demonstrates that the real-world impact extends well beyond a single organization: by combining this missing identity check with a separate, unrelated information leak (T-02), the same account gained confirmed membership in a project belonging to an entirely different organization, despite never being its intended recipient. This illustrates why findings should not be assessed purely in isolation — a moderate-severity information leak and a missing identity check can combine into a compromise more severe than either finding represents alone.
@@ -220,14 +236,3 @@ The invite-acceptance endpoint validates only that the supplied token correspond
 - Restrict invitation listing and token disclosure (`GET /api/invites`) to users with an explicit permission to manage invitations.
 - Replace sequential invite tokens (`INV-0001`, `INV-0002`, ...) with non-guessable, high-entropy values as defense in depth — this should not be relied upon as the sole protection.
 - Remediate T-02's underlying activity-feed information disclosure, since the cross-organization instance of this finding was only reachable because of that separate vulnerability.
-
-## Evidence
-
-![API documentation listing the invite routes](../screenshots/t05/00-api-docs-invite-routes.png)
-![Stage 1 — invite listing showing invitations addressed to other users in my own org](../screenshots/t05/01-invite-listing-email-mismatch.png)
-![Stage 1 — accepting INV-0001, addressed to a different user](../screenshots/t05/02-invite-accept-success.png)
-![Stage 1 — persistence confirmed, status now "accepted"](../screenshots/t05/03-invite-status-persisted.png)
-![Activity feed leaking a cross-organization invitation (org_id: 2)](../screenshots/t05/04-activity-feed-cross-org-invite.png)
-![Stage 2 — fetching INV-0004 details, confirmed org_id: 2](../screenshots/t05/05-invite-0004-details.png)
-![Stage 2 — accepting INV-0004, cross-organization](../screenshots/t05/06-invite-0004-accept.png)
-![Stage 2 — persistence confirmed, status now "accepted"](../screenshots/t05/07-invite-0004-persisted.png)
