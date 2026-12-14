@@ -27,6 +27,7 @@ The profile endpoint returns a full user record based solely on the numeric `id`
    {"id":10001,"first_name":"John","last_name":"Doe","email":"patient1@sunrise.med",
    "role":"patient","org_id":"a3f8c2d1-7b4e-4a91-bc03-9d1f6e8a5c20","status":"active", ...}
    ```
+![Baseline Request](../Screenshots/F-01-profile-idor/02-idor-10002.png )
 
 2. Replayed the request with the path changed to a numeric ID one higher:
    ```http
@@ -37,6 +38,7 @@ The profile endpoint returns a full user record based solely on the numeric `id`
    {"id":10002,"first_name":"Olivia","last_name":"Carney","email":"olivia.carney@med1505.com",
    "role":"nurse","org_id":"e7b2a4f9-1c3d-4e5f-8a6b-2d9c0e7f1a3b","status":"active", ...}
    ```
+![IDOR Evidence](../Screenshots/F-01-profile-idor/01-baseline-request.png)
 
 3. Iterated IDs from `10002` to `10100` and recorded every `200 OK`: **72 of 99 requests** returned valid records belonging to other users, spanning multiple roles (`patient`, `nurse`) and multiple `org_id` values.
 
@@ -56,7 +58,4 @@ An authenticated low-privilege patient account can read full profile records —
 - Add automated tests asserting one account can never retrieve another account's record, within or across organizations.
 - Add rate limiting or anomaly detection on sequential-ID access patterns.
 
-## Evidence
 
-![Baseline Request](../Screenshots/F-01-profile-idor/01-baseline-request.png)
-![IDOR Evidence](../Screenshots/F-01-profile-idor/02-idor-10002.png)
