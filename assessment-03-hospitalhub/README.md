@@ -21,8 +21,8 @@ A hospital management portal ("HospitalHub") with staff profiles, patient search
 |---|---|---|---|
 | [S-01](./findings/S-01-session-takeover.md) | Predictable session tokens → full account takeover (confirmed: Chief of Medicine, admin panel) | **Critical (9.9)** | CWE-330, CWE-287 |
 | [H-01](./findings/H-01-profile-idor-credential-exposure.md) | IDOR + sensitive credential exposure on staff profile endpoint | **Critical (9.9)** | CWE-639, CWE-213 |
-| [H-02](./findings/H-02-clinic-search-idor.md) | IDOR on `clinic_id` parameter — cross-hospital patient data | High (8.7) | CWE-639 |
-| [H-03](./findings/H-03-record-id-idor.md) | IDOR on `record_id` parameter — clinical/diagnostic record disclosure | High (7.1) | CWE-639 |
+| [H-02](./findings/H-02-clinic-search-idor.md) | IDOR on `clinic_id` parameter — cross-hospital patient data | High (7.7) | CWE-639 |
+| [H-03](./findings/H-03-record-id-idor.md) | IDOR on `record_id` parameter — clinical/diagnostic record disclosure | High (6.5) | CWE-639 |
 
 S-01 is the headline finding across my entire portfolio: starting from a low-privilege account, I confirmed full login as the Chief of Medicine and reached a working admin panel — not a theoretical impact, a demonstrated one.
 
