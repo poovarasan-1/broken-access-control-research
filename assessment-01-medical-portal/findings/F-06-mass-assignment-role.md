@@ -4,7 +4,7 @@
 - **OWASP:** A01:2021 Broken Access Control / A04:2021 Insecure Design
 - **Endpoint:** `PUT /api/medical/profile/me`
 - **Severity:** High
-- **CVSS 3.1:** `AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N` — 8.8
+- **CVSS 3.1:** `AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N` — 8.1
 
 ## Summary
 
