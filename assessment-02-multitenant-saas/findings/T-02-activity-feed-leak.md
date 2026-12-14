@@ -4,7 +4,7 @@
 - **OWASP:** A01:2021 Broken Access Control
 - **Endpoint:** `GET /api/activity`
 - **Severity:** High
-- **CVSS 3.1:** `AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N` — 8.2
+- **CVSS 3.1:** `AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N` — 7.7
 
 ## Summary
 
