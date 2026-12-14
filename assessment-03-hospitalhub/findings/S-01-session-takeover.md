@@ -27,6 +27,8 @@ Cookie: session=42
 ```
 This returned my own profile, confirming `session=42` was valid for my own account at the time of testing.
 
+![Baseline session using session=42](../screenshots/s01/01-baseline-session-42.png)
+
 ### Step 2 — Fuzz the session value directly
 
 Using Caido's Automate feature, swept the `session` cookie across a small numeric range while keeping the rest of the request unchanged (`GET /portal/profile`). **100 requests, all 200 OK.** Two confirmed examples:
@@ -59,6 +61,8 @@ Using Caido's Automate feature, swept the `session` cookie across a small numeri
 
 Both results confirm the vulnerability is repeatable across arbitrary session values, crossing clinic/tenant boundaries, each handing over the full credential set for a different real account.
 
+![Caido Automate results showing predictable session values](../screenshots/s01/02-predictable-session-fuzzing.png)
+
 ### Step 3 — Confirmed account takeover (demonstrated, not theoretical)
 
 Set the browser's session cookie directly to `session=1` and navigated to the portal:
@@ -68,6 +72,8 @@ Cookie: session=1
 ```
 
 Result: landed on the authenticated dashboard as **Dr. Evelyn Harlan, Chief of Medicine**, Riverside General Hospital — no login form, no password, no MFA challenge. The dashboard showed real operational data: 47 appointments that day, 12 pending labs, 14 staff on duty, and a recent-activity feed referencing real patient records.
+
+![Authenticated as Dr. Evelyn Harlan](../screenshots/s01/03-chief-of-medicine-account-takeover.png)
 
 ### Step 4 — Confirmed privileged access
 
@@ -79,6 +85,8 @@ Cookie: session=1
 ```
 
 Response (200 OK) returned a working admin interface, including a page describing a credential rotation process ("used to sign internal directives sent from the CMO's office") and a flag confirming full compromise.
+
+![Admin panel accessed using hijacked session](../screenshots/s01/04-admin-panel-access.png)
 
 ## Impact
 
@@ -97,19 +105,4 @@ Session identifiers are generated as small, sequential, predictable integers ins
 ## Remediation
 
 1. **Replace session identifiers immediately** with cryptographically random tokens of sufficient length (minimum 128 bits of entropy), generated server-side using a secure random source.
-2. **Never serialize `password`, `password_hash`, `auth_token`, or
-
-
-## Evidence
-
-### 1. Baseline Session
-![Baseline session using session=42](../screenshots/s01/01-baseline-session-42.png)
-
-### 2. Predictable Session Enumeration
-![Caido Automate results showing predictable session values](../screenshots/s01/02-predictable-session-fuzzing.png)
-
-### 3. Confirmed Chief of Medicine Account Takeover
-![Authenticated as Dr. Evelyn Harlan](../screenshots/s01/03-chief-of-medicine-account-takeover.png)
-
-### 4. Confirmed Administrative Panel Access
-![Admin panel accessed using hijacked session](../screenshots/s01/04-admin-panel-access.png)
+2. **Never serialize `password`, `password_hash`, `auth_token`, or `mfa_secret` into any response body, ever, regardless of which account is requesting it — [MISSING: this sentence was cut off in the original file, finish it before publishing].**
