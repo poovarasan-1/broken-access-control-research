@@ -4,7 +4,7 @@
 - **OWASP:** A01:2021 Broken Access Control
 - **Endpoint:** `GET /portal/records/view?id={fixed}&record_id={n}`
 - **Severity:** High
-- **CVSS 3.1:** `AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` — 7.1
+- **CVSS 3.1:** `AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N` — 6.5
 
 ## Summary
 
