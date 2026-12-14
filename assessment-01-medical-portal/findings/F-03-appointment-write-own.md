@@ -19,12 +19,15 @@ PUT /api/medical/appointments/48 HTTP/1.1
 Host: 7kpz980v0s22.ctfhub.io
 Authorization: Bearer <redacted>
 Content-Type: application/json
-
+```
+![PUT request changing status on own appointment](../Screenshots/F-03-appointment-write-own/01-put-own-status-change.png)
+```
 {"id":48,"patient_id":10001,"doctor_id":10010,"date":"2026-05-23","time":"09:30",
 "status":"completed","reason":"Follow-up visit","doctor_notes":null,
 "confirmation_code":"CONF-2025-0013","org_id":"a3f8c2d1-...","created_at":"2026-04-07 00:18:55"}
 ```
 
+![Response confirming status changed to completed](../Screenshots/F-03-appointment-write-own/02-response-completed.png)
 Response (200 OK): the appointment's `status` field was successfully changed from `cancelled` to `completed`, confirmed by re-fetching the record afterward.
 
 ## Additional Observation: Partial Body Accepted
@@ -46,9 +49,9 @@ The write path for this endpoint checks only that the caller is authenticated an
 - Add schema/field-level validation so arbitrary or partial bodies can't silently modify fields they shouldn't touch.
 
 
-## Evidence
 
-![PUT request changing status on own appointment](../Screenshots/F-03-appointment-write-own/01-put-own-status-change.png)
 
-![Response confirming status changed to completed](../Screenshots/F-03-appointment-write-own/02-response-completed.png)
+
+
+
 
