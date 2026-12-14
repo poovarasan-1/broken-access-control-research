@@ -19,6 +19,8 @@ Authorization: Bearer <redacted>
 
 Response (200 OK) contained entries mixing `org_id: 1` and `org_id: 2` in the same payload, each with `user_id`, `user_name` (e.g. "Diana Prince"), `entity_type`, `entity_id`, and nested `details` (task IDs, task titles, project UUIDs).
 
+![Activity feed returning mixed org_id values in one response](../screenshots/t02/01-full-response-leak-detail.png)
+
 Pulling the full response and mapping every distinct `org_id` present confirmed:
 
 - **org_id 1 — "Acme":** users Alice Johnson, Bob Smith. Projects: `proj-acme-web-redesign-001`, `proj-acme-mobile-app-002`
@@ -27,8 +29,12 @@ Pulling the full response and mapping every distinct `org_id` present confirmed:
 The feed also exposed:
 - **Invited-user emails from outside the org** (e.g. `newdev@acme.com`, `consultant@external.com`), along with the role they were invited as
 - **File upload metadata** hinting at sensitive content, including a filename `credentials-staging.env` — even without fetching the file itself, the existence and naming of a credentials file for another org is a disclosure on its own
+
+![Full response showing invited-user emails and uploaded filenames](../screenshots/t02/02-activity-feed-mixed-orgs.gif)
 -
 No pagination or date-range parameter was required — the entire history (IDs 1 through 22, across both orgs) returned in one call with no filtering applied by default.
+
+
 
 ## Impact
 
@@ -48,7 +54,4 @@ Same family as T-01 — missing tenant scope — but at the aggregation layer in
 - Audit every aggregation/search/export endpoint in the app for the same omission — these "sleeper" endpoints often reuse a generic query builder that was never updated with the tenant filter applied to direct-lookup endpoints.
 - Avoid returning full historical dumps with no pagination by default; cap default results and require explicit date ranges for bulk exports.
 
-## Evidence
 
-![Activity feed returning mixed org_id values in one response](../screenshots/t02/01-activity-feed-mixed-orgs.gif)
-![Full response showing invited-user emails and uploaded filenames](../screenshots/t02/02-full-response-leak-detail.png)
