@@ -33,6 +33,7 @@ This demonstrates a cross-tenant data integrity issue: a user from one organizat
      "content": "my own org comment"
    }
    ```
+![Comment creation on own organization task 11](../screenshots/t04/01-own-task-comment.png)
 
 4. Confirm that the application successfully creates the comment and associates it with Task ID 11.
 
@@ -49,6 +50,9 @@ This demonstrates a cross-tenant data integrity issue: a user from one organizat
      "content": "comment posted by me using another task id related to another org"
    }
    ```
+  
+   ![Comment creation attempt against another organization's task 20](../screenshots/t04/02-cross-org-comment-write.png)
+
 
 7. Observe that the server accepts the request and returns `201 Created`, confirming that the comment was created and associated with Task ID 20.
 
@@ -58,6 +62,9 @@ This demonstrates a cross-tenant data integrity issue: a user from one organizat
    GET /api/tasks/20/comments HTTP/1.1
    Authorization: Bearer <redacted>
    ```
+   
+![GET request confirming the comment is stored against task 20 under user ID 1](../screenshots/t04/03-verify-cross-org-comment.png)
+
 
 9. Observe that the response contains the comment created by the Organization 1 user, with `task_id: 20` and `user_id: 1`.
 
@@ -67,6 +74,8 @@ This demonstrates a cross-tenant data integrity issue: a user from one organizat
     GET /api/tasks/11/comments HTTP/1.1
     Authorization: Bearer <redacted>
     ```
+    
+![GET request retrieving comments from own organization task 11](../screenshots/t04/04-verify-own-org-comment.png)
 
 11. Confirm that the application returns the comments associated with your own task as well.
 
@@ -103,20 +112,3 @@ The same authorization principle must be enforced across both read and write ope
 - Add integration tests that attempt cross-organization comment creation and verify that unauthorized requests are rejected.
 - Review other task-related endpoints for similar authorization weaknesses, including attachments, activity records, status updates, and other nested resources.
 
-## Evidence
-
-### 1. Baseline – Comment Creation on Own Organization's Task
-
-![Comment creation on own organization task 11](../screenshots/t04/01-own-task-comment.png)
-
-### 2. Cross-Tenant Comment Creation – Task ID 20
-
-![Comment creation attempt against another organization's task 20](../screenshots/t04/02-cross-org-comment-write.png)
-
-### 3. Verification – Comment Retrieved from Task ID 20
-
-![GET request confirming the comment is stored against task 20 under user ID 1](../screenshots/t04/03-verify-cross-org-comment.png)
-
-### 4. Baseline Verification – Own Organization's Task
-
-![GET request retrieving comments from own organization task 11](../screenshots/t04/04-verify-own-org-comment.png)
